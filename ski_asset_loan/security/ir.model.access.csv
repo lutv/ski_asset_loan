@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ski_asset_category_user,ski.asset.category.user,model_ski_asset_category,group_asset_user,1,0,0,0
+access_ski_asset_category_admin,ski.asset.category.admin,model_ski_asset_category,group_asset_admin,1,1,1,1
+access_ski_asset_user,ski.asset.user,model_ski_asset,group_asset_user,1,0,0,0
+access_ski_asset_admin,ski.asset.admin,model_ski_asset,group_asset_admin,1,1,1,1
+access_ski_asset_loan_user,ski.asset.loan.user,model_ski_asset_loan,group_asset_user,1,1,1,1
+access_ski_asset_loan_admin,ski.asset.loan.admin,model_ski_asset_loan,group_asset_admin,1,1,1,1
