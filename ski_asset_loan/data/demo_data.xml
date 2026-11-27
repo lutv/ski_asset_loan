@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="category_laptop" model="ski.asset.category">
+            <field name="name">Laptop</field>
+        </record>
+        <record id="category_projector" model="ski.asset.category">
+            <field name="name">Proyektor</field>
+        </record>
+        <record id="category_camera" model="ski.asset.category">
+            <field name="name">Kamera</field>
+        </record>
+        <record id="category_instrument" model="ski.asset.category">
+            <field name="name">Alat Ukur</field>
+        </record>
+
+        <record id="asset_thinkpad_e14" model="ski.asset">
+            <field name="name">Laptop Lenovo ThinkPad E14</field>
+            <field name="code">AST-0001</field>
+            <field name="category_id" ref="category_laptop"/>
+            <field name="note">Kondisi baik, lengkap dengan charger original dan tas laptop.</field>
+        </record>
+        <record id="asset_epson_eb_x500" model="ski.asset">
+            <field name="name">Proyektor Epson EB-X500</field>
+            <field name="code">AST-0002</field>
+            <field name="category_id" ref="category_projector"/>
+            <field name="note">Lengkap dengan kabel HDMI, kabel power, dan remote.</field>
+        </record>
+        <record id="asset_sony_a6400" model="ski.asset">
+            <field name="name">Kamera Sony Alpha A6400</field>
+            <field name="code">AST-0003</field>
+            <field name="category_id" ref="category_camera"/>
+            <field name="note">Termasuk lensa kit 16-50mm, 2 baterai, dan SD card 64GB.</field>
+        </record>
+        <record id="asset_fluke_87v" model="ski.asset">
+            <field name="name">Multimeter Digital Fluke 87V</field>
+            <field name="code">AST-0004</field>
+            <field name="category_id" ref="category_instrument"/>
+            <field name="note">Terkalibrasi baik, lengkap dengan probe merah/hitam.</field>
+        </record>
+        <record id="asset_macbook_pro" model="ski.asset">
+            <field name="name">Laptop Apple MacBook Pro 14</field>
+            <field name="code">AST-0005</field>
+            <field name="category_id" ref="category_laptop"/>
+            <field name="note">Unit cadangan tim presentasi.</field>
+        </record>
+    </data>
+</odoo>

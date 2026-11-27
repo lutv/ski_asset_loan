@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ski_asset_loan_list" model="ir.ui.view">
+        <field name="name">ski.asset.loan.list</field>
+        <field name="model">ski.asset.loan</field>
+        <field name="arch" type="xml">
+            <list string="Daftar Peminjaman Aset">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="asset_id"/>
+                <field name="date_borrow"/>
+                <field name="date_due"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'borrowed'"
+                       decoration-success="state == 'returned'"
+                       decoration-danger="state == 'late'"
+                       decoration-muted="state == 'cancelled'"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="fine_amount" widget="monetary" sum="Total Denda"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ski_asset_loan_form" model="ir.ui.view">
+        <field name="name">ski.asset.loan.form</field>
+        <field name="model">ski.asset.loan</field>
+        <field name="arch" type="xml">
+            <form string="Peminjaman Aset">
+                <header>
+                    <button name="action_confirm"
+                            string="Konfirmasi Pinjam"
+                            type="object"
+                            class="btn-primary"
+                            groups="ski_asset_loan.group_asset_admin"
+                            invisible="state != 'draft'"/>
+                    <button name="action_return"
+                            string="Kembalikan"
+                            type="object"
+                            class="btn-primary"
+                            groups="ski_asset_loan.group_asset_admin"
+                            invisible="state not in ('borrowed', 'late')"/>
+                    <button name="action_cancel"
+                            string="Batalkan"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,borrowed,returned"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id"
+                                   groups="ski_asset_loan.group_asset_admin"
+                                   readonly="state != 'draft'"/>
+                            <field name="user_id"
+                                   groups="!ski_asset_loan.group_asset_admin"
+                                   readonly="1"/>
+                            <field name="asset_id"
+                                   domain="[('state', '=', 'available')]"
+                                   readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="date_borrow" readonly="state != 'draft'"/>
+                            <field name="date_due" readonly="state != 'draft'"/>
+                            <field name="date_return" readonly="1"/>
+                            <field name="late_days" readonly="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="fine_amount" widget="monetary" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="notes"
+                               readonly="state != 'draft'"
+                               placeholder="Tuliskan keperluan peminjaman aset..."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ski_asset_loan_search" model="ir.ui.view">
+        <field name="name">ski.asset.loan.search</field>
+        <field name="model">ski.asset.loan</field>
+        <field name="arch" type="xml">
+            <search string="Cari Peminjaman Aset">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="asset_id"/>
+                <filter string="Peminjaman Saya" name="my_loans" domain="[('user_id', '=', uid)]"/>
+                <filter string="Terlambat" name="late_loans" domain="[('state', '=', 'late')]"/>
+                <separator/>
+                <filter string="Draft" name="draft_loans" domain="[('state', '=', 'draft')]"/>
+                <filter string="Dipinjam" name="borrowed_loans" domain="[('state', '=', 'borrowed')]"/>
+                <filter string="Dikembalikan" name="returned_loans" domain="[('state', '=', 'returned')]"/>
+                <group>
+                    <filter string="Peminjam" name="group_by_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Aset" name="group_by_asset" context="{'group_by': 'asset_id'}"/>
+                    <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ski_asset_loan" model="ir.actions.act_window">
+        <field name="name">Peminjaman Aset</field>
+        <field name="res_model">ski.asset.loan</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Buat pengajuan peminjaman aset baru
+            </p>
+        </field>
+    </record>
+</odoo>

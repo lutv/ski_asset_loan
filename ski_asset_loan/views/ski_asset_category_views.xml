@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ski_asset_category_list" model="ir.ui.view">
+        <field name="name">ski.asset.category.list</field>
+        <field name="model">ski.asset.category</field>
+        <field name="arch" type="xml">
+            <list string="Kategori Aset">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ski_asset_category_form" model="ir.ui.view">
+        <field name="name">ski.asset.category.form</field>
+        <field name="model">ski.asset.category</field>
+        <field name="arch" type="xml">
+            <form string="Kategori Aset">
+                <sheet>
+                    <group>
+                        <field name="name" placeholder="Contoh: Laptop, Proyektor, Kamera"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ski_asset_category_search" model="ir.ui.view">
+        <field name="name">ski.asset.category.search</field>
+        <field name="model">ski.asset.category</field>
+        <field name="arch" type="xml">
+            <search string="Cari Kategori Aset">
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ski_asset_category" model="ir.actions.act_window">
+        <field name="name">Kategori Aset</field>
+        <field name="res_model">ski.asset.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Buat kategori aset kantor baru
+            </p>
+        </field>
+    </record>
+</odoo>

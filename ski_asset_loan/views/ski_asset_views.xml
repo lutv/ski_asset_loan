@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ski_asset_list" model="ir.ui.view">
+        <field name="name">ski.asset.list</field>
+        <field name="model">ski.asset</field>
+        <field name="arch" type="xml">
+            <list string="Daftar Aset Kantor">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'available'"
+                       decoration-warning="state == 'borrowed'"
+                       decoration-danger="state == 'damaged'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ski_asset_form" model="ir.ui.view">
+        <field name="name">ski.asset.form</field>
+        <field name="model">ski.asset</field>
+        <field name="arch" type="xml">
+            <form string="Aset Kantor">
+                <header>
+                    <button name="action_mark_damaged"
+                            string="Tandai Rusak"
+                            type="object"
+                            class="btn-secondary"
+                            groups="ski_asset_loan.group_asset_admin"
+                            invisible="state != 'available'"/>
+                    <button name="action_mark_available"
+                            string="Kembalikan ke Tersedia"
+                            type="object"
+                            class="btn-primary"
+                            groups="ski_asset_loan.group_asset_admin"
+                            invisible="state != 'damaged'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="available,borrowed,damaged"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_loans"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-history">
+                            <field name="loan_count" widget="statinfo" string="Peminjaman"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Contoh: Laptop Lenovo ThinkPad E14"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code" placeholder="Contoh: AST-0001"/>
+                            <field name="category_id"/>
+                        </group>
+                        <group>
+                            <field name="state" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Catatan Kondisi" name="condition">
+                            <field name="note" placeholder="Catatan kondisi fisik atau kelengkapan aset..."/>
+                        </page>
+                        <page string="Riwayat Peminjaman" name="loans">
+                            <field name="loan_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="user_id"/>
+                                    <field name="date_borrow"/>
+                                    <field name="date_due"/>
+                                    <field name="date_return"/>
+                                    <field name="state" widget="badge"
+                                           decoration-info="state == 'draft'"
+                                           decoration-warning="state == 'borrowed'"
+                                           decoration-success="state == 'returned'"
+                                           decoration-danger="state == 'late'"
+                                           decoration-muted="state == 'cancelled'"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="fine_amount" widget="monetary" sum="Total Denda"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ski_asset_search" model="ir.ui.view">
+        <field name="name">ski.asset.search</field>
+        <field name="model">ski.asset</field>
+        <field name="arch" type="xml">
+            <search string="Cari Aset">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="category_id"/>
+                <filter string="Tersedia" name="available" domain="[('state', '=', 'available')]"/>
+                <filter string="Dipinjam" name="borrowed" domain="[('state', '=', 'borrowed')]"/>
+                <filter string="Rusak" name="damaged" domain="[('state', '=', 'damaged')]"/>
+                <group>
+                    <filter string="Kategori" name="group_by_category" context="{'group_by': 'category_id'}"/>
+                    <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ski_asset" model="ir.actions.act_window">
+        <field name="name">Aset Kantor</field>
+        <field name="res_model">ski.asset</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tambahkan data aset kantor pertama
+            </p>
+        </field>
+    </record>
+</odoo>

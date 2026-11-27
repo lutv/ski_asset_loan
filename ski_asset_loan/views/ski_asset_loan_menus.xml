@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ski_asset_root"
+              name="Aset Kantor"
+              groups="ski_asset_loan.group_asset_user"
+              sequence="45"/>
+
+    <menuitem id="menu_ski_asset_loan"
+              name="Peminjaman"
+              parent="menu_ski_asset_root"
+              action="action_ski_asset_loan"
+              sequence="10"/>
+
+    <menuitem id="menu_ski_asset"
+              name="Aset"
+              parent="menu_ski_asset_root"
+              action="action_ski_asset"
+              sequence="20"/>
+
+    <menuitem id="menu_ski_asset_config"
+              name="Konfigurasi"
+              parent="menu_ski_asset_root"
+              sequence="30"/>
+
+    <menuitem id="menu_ski_asset_category"
+              name="Kategori"
+              parent="menu_ski_asset_config"
+              action="action_ski_asset_category"
+              sequence="10"/>
+</odoo>

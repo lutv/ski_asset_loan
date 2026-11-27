@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_asset_loan_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="mb-4 pb-2 border-bottom">
+                            <div class="row align-items-center">
+                                <div class="col-8">
+                                    <h2 class="mb-1">BUKTI PEMINJAMAN ASET KANTOR</h2>
+                                    <div class="text-muted">Nomor: <strong t-field="doc.name"/></div>
+                                </div>
+                                <div class="col-4 text-end">
+                                    <span class="badge text-bg-dark fs-6 px-3 py-2" t-field="doc.state"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <h5 class="border-bottom pb-1">Informasi Peminjam</h5>
+                                <table class="table table-sm table-borderless">
+                                    <tr>
+                                        <td style="width: 40%;">Nama Peminjam</td>
+                                        <td>: <strong t-field="doc.user_id.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Email / Akun</td>
+                                        <td>: <span t-field="doc.user_id.login"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Perusahaan</td>
+                                        <td>: <span t-field="doc.company_id.name"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <h5 class="border-bottom pb-1">Jadwal &amp; Keterlambatan</h5>
+                                <table class="table table-sm table-borderless">
+                                    <tr>
+                                        <td style="width: 45%;">Tanggal Pinjam</td>
+                                        <td>: <span t-field="doc.date_borrow"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Batas Kembali</td>
+                                        <td>: <span t-field="doc.date_due"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tanggal Kembali</td>
+                                        <td>: <span t-if="doc.date_return" t-field="doc.date_return"/><span t-else="">-</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Keterlambatan</td>
+                                        <td>: <span t-out="doc.late_days"/> hari</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Total Denda</td>
+                                        <td>: <strong t-field="doc.fine_amount" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <h5 class="border-bottom pb-1">Detail Aset yang Dipinjam</h5>
+                        <table class="table table-bordered mb-4">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Kode Aset</th>
+                                    <th>Nama Aset</th>
+                                    <th>Kategori</th>
+                                    <th>Catatan Kondisi Aset</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong t-field="doc.asset_id.code"/></td>
+                                    <td><span t-field="doc.asset_id.name"/></td>
+                                    <td><span t-field="doc.asset_id.category_id.name"/></td>
+                                    <td><span t-if="doc.asset_id.note" t-field="doc.asset_id.note"/><span t-else="">-</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="mb-5">
+                            <h5 class="border-bottom pb-1">Keperluan Peminjaman</h5>
+                            <p class="p-2 border rounded bg-light">
+                                <span t-if="doc.notes" t-field="doc.notes"/>
+                                <span t-else="">-</span>
+                            </p>
+                        </div>
+
+                        <div class="row mt-5 pt-4 text-center">
+                            <div class="col-6">
+                                <p class="mb-5">Peminjam,</p>
+                                <div class="mt-4 pt-3">
+                                    <strong>(<span t-field="doc.user_id.name"/>)</strong>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <p class="mb-5">Menyetujui, Administrator Aset</p>
+                                <div class="mt-4 pt-3">
+                                    <strong>(_________________________)</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
