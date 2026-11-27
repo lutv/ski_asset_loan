@@ -44,8 +44,9 @@ class SkiAsset(models.Model):
 
     @api.depends('loan_ids')
     def _compute_loan_count(self):
+        Loan = self.env['ski.asset.loan']
         for asset in self:
-            asset.loan_count = len(asset.loan_ids)
+            asset.loan_count = Loan.search_count([('asset_id', '=', asset.id)])
 
     @api.constrains('code')
     def _check_unique_code(self):
@@ -64,12 +65,21 @@ class SkiAsset(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         normalized_list = []
+        seen_codes = set()
         for vals in vals_list:
             entry = dict(vals)
             if 'code' in entry and isinstance(entry['code'], str):
                 entry['code'] = entry['code'].strip()
-            if not entry.get('code'):
+            code_val = entry.get('code')
+            if not code_val:
                 raise ValidationError('Kode aset tidak boleh kosong.')
+            if code_val in seen_codes or self.sudo().search_count(
+                [('code', '=', code_val)]
+            ):
+                raise ValidationError(
+                    f'Kode aset "{code_val}" sudah digunakan oleh aset lain.'
+                )
+            seen_codes.add(code_val)
             if entry.get('state') == 'borrowed' and not self.env.context.get(
                 'allow_asset_state_change'
             ):
@@ -93,6 +103,12 @@ class SkiAsset(models.Model):
             )
             if not code_val:
                 raise ValidationError('Kode aset tidak boleh kosong.')
+            if len(self) > 1 or self.sudo().search_count(
+                [('code', '=', code_val), ('id', 'not in', self.ids)]
+            ):
+                raise ValidationError(
+                    f'Kode aset "{code_val}" sudah digunakan oleh aset lain.'
+                )
             updated_vals['code'] = code_val
         return super().write(updated_vals)
 
