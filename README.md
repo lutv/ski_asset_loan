@@ -137,6 +137,10 @@ python odoo-bin \
 
 ## Bukti Instalasi & Tampilan
 
+### Video Panduan Penggunaan
+
+Rekaman demonstrasi langsung modul di Odoo 19 (peran `User` dan `Administrator`, validasi 7 hari, denda keterlambatan, chatter, serta laporan PDF) tersedia di [docs/demo_ski_asset_loan.mp4](docs/demo_ski_asset_loan.mp4).
+
 ### 1. Daftar Aset Kantor (Status Tersedia, Dipinjam, Rusak)
 ![Daftar Aset Kantor](docs/screenshots/01_asset_list.png)
 
